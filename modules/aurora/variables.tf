@@ -1,3 +1,4 @@
+# Database and engine
 variable "name" {
   description = "Stable resource identifier"
   type        = string
@@ -15,9 +16,48 @@ variable "engine_version" {
   default     = null
 }
 
+variable "parameter_group" {
+  description = "Engine-compatible custom parameter group for TLS and logs"
+  type        = string
+  default     = null
+}
+
+# Instance capacity
+variable "instance_class" {
+  description = "Compute class"
+  type        = string
+  default     = "db.r6g.large"
+}
+
+variable "instance_count" {
+  description = "Writer plus readers"
+  type        = number
+  default     = 2
+}
+
+variable "serverless" {
+  description = "Opt in after verifying engine, platform and region"
+
+  type = object({
+    min           = number
+    max           = number
+    idle_seconds  = optional(number, 1800)
+    supports_zero = optional(bool, false)
+  })
+
+  default = null
+}
+
+# Networking and encryption
 variable "subnet_group" {
   description = "Private subnet group name"
   type        = string
+}
+
+variable "zones" {
+  description = "Availability zones for instance placement"
+  type        = list(string)
+  default     = []
 }
 
 variable "security_groups" {
@@ -31,22 +71,11 @@ variable "kms_key_arn" {
   default     = null
 }
 
-variable "instance_class" {
-  description = "Compute class"
-  type        = string
-  default     = "db.r6g.large"
-}
-
+# Backups, recovery and deletion protection
 variable "retention" {
   description = "Backup retention in days"
   type        = number
   default     = 7
-}
-
-variable "protect" {
-  description = "Protect deletion and require a final snapshot"
-  type        = bool
-  default     = true
 }
 
 variable "snapshot_id" {
@@ -61,10 +90,17 @@ variable "restore_source" {
   default     = null
 }
 
-variable "parameter_group" {
-  description = "Engine-compatible custom parameter group for TLS and logs"
+variable "protect" {
+  description = "Protect deletion and require a final snapshot"
+  type        = bool
+  default     = true
+}
+
+# Maintenance, monitoring and tags
+variable "maintenance_window" {
+  description = "UTC maintenance window"
   type        = string
-  default     = null
+  default     = "sun:05:00-sun:06:00"
 }
 
 variable "monitoring_role_arn" {
@@ -73,32 +109,8 @@ variable "monitoring_role_arn" {
   default     = null
 }
 
-variable "maintenance_window" {
-  description = "UTC maintenance window"
-  type        = string
-  default     = "sun:05:00-sun:06:00"
-}
-
 variable "tags" {
   description = "Additional resource tags"
   type        = map(string)
   default     = {}
-}
-
-variable "serverless" {
-  description = "Opt in after verifying engine, platform and region"
-  type        = object({ min = number, max = number, idle_seconds = optional(number, 1800), supports_zero = optional(bool, false) })
-  default     = null
-}
-
-variable "instance_count" {
-  description = "Writer plus readers"
-  type        = number
-  default     = 2
-}
-
-variable "zones" {
-  description = "Availability zones for instance placement"
-  type        = list(string)
-  default     = []
 }

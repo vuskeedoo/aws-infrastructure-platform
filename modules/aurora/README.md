@@ -46,7 +46,7 @@ No modules.
 | <a name="input_restore_source"></a> [restore\_source](#input\_restore\_source) | Restore latest restorable time from this identifier | `string` | `null` | no |
 | <a name="input_retention"></a> [retention](#input\_retention) | Backup retention in days | `number` | `7` | no |
 | <a name="input_security_groups"></a> [security\_groups](#input\_security\_groups) | Database security group IDs | `list(string)` | n/a | yes |
-| <a name="input_serverless"></a> [serverless](#input\_serverless) | Opt in after verifying engine, platform and region | `object({ min = number, max = number, idle_seconds = optional(number, 1800), supports_zero = optional(bool, false) })` | `null` | no |
+| <a name="input_serverless"></a> [serverless](#input\_serverless) | Opt in after verifying engine, platform and region | <pre>object({<br/>    min           = number<br/>    max           = number<br/>    idle_seconds  = optional(number, 1800)<br/>    supports_zero = optional(bool, false)<br/>  })</pre> | `null` | no |
 | <a name="input_snapshot_id"></a> [snapshot\_id](#input\_snapshot\_id) | Optional restore snapshot | `string` | `null` | no |
 | <a name="input_subnet_group"></a> [subnet\_group](#input\_subnet\_group) | Private subnet group name | `string` | n/a | yes |
 | <a name="input_tags"></a> [tags](#input\_tags) | Additional resource tags | `map(string)` | `{}` | no |

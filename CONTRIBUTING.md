@@ -1,5 +1,7 @@
 # Review a change
 
+Only @vuskeedoo opens pull requests here. GitHub prevents authors from approving their own changes. The owner checks the diff and merges after the required CI checks pass.
+
 1. Use a focused branch with conventional commits such as `feat: add a scoped reader` or `fix: reject duplicate accounts`.
 2. Add a failing case and run `python tools/check.py`. Include the test and the relevant rendered diff with the pull request.
 3. Review access, projected cost, rollback and affected environments. Keep real exports, Terraform state files, credentials and customer information out of git.

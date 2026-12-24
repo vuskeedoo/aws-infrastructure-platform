@@ -1,3 +1,4 @@
+# Database and engine
 variable "name" {
   description = "Stable resource identifier"
   type        = string
@@ -8,15 +9,16 @@ variable "environment" {
   type        = string
 }
 
+variable "deployment_type" {
+  description = "rds or aurora"
+  type        = string
+  default     = "rds"
+}
+
 variable "engine" {
   description = "postgres or mysql"
   type        = string
   default     = "postgres"
-}
-
-variable "family" {
-  description = "Parameter group family matching engine major and topology"
-  type        = string
 }
 
 variable "engine_version" {
@@ -24,16 +26,22 @@ variable "engine_version" {
   type        = string
 }
 
-variable "deployment_type" {
-  description = "rds or aurora"
+variable "family" {
+  description = "Parameter group family matching engine major and topology"
   type        = string
-  default     = "rds"
 }
 
+# Topology and capacity
 variable "topology" {
   description = "RDS single, standby or cluster"
   type        = string
   default     = "standby"
+}
+
+variable "instance_class" {
+  description = "Provisioned class"
+  type        = string
+  default     = "db.r6g.large"
 }
 
 variable "instance_count" {
@@ -42,10 +50,23 @@ variable "instance_count" {
   default     = 2
 }
 
-variable "instance_class" {
-  description = "Provisioned class"
+variable "serverless" {
+  description = "Optional Aurora capacity"
+
+  type = object({
+    min           = number
+    max           = number
+    idle_seconds  = optional(number, 1800)
+    supports_zero = optional(bool, false)
+  })
+
+  default = null
+}
+
+# Networking
+variable "vpc_id" {
+  description = "Existing VPC ID"
   type        = string
-  default     = "db.r6g.large"
 }
 
 variable "subnet_ids" {
@@ -58,23 +79,13 @@ variable "zones" {
   type        = list(string)
 }
 
-variable "vpc_id" {
-  description = "Existing VPC ID"
-  type        = string
-}
-
 variable "client_security_groups" {
   description = "Allowed client security group IDs"
   type        = list(string)
   default     = []
 }
 
-variable "serverless" {
-  description = "Optional Aurora capacity"
-  type        = object({ min = number, max = number, idle_seconds = optional(number, 1800), supports_zero = optional(bool, false) })
-  default     = null
-}
-
+# Encryption and proxy credentials
 variable "kms_key_arn" {
   description = "Optional KMS encryption key"
   type        = string
@@ -87,6 +98,7 @@ variable "proxy_secret_arn" {
   default     = null
 }
 
+# Monitoring and tags
 variable "monitoring_role_arn" {
   description = "Optional Enhanced Monitoring role"
   type        = string

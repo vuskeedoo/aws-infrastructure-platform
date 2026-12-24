@@ -1,10 +1,13 @@
 version: 2
 updates:
+  # The owner opens version update PRs manually. Alerts are managed separately.
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
   - package-ecosystem: pip
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly

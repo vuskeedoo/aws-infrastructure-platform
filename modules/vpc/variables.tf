@@ -20,16 +20,16 @@ variable "nat_mode" {
   default     = "per_az"
 }
 
-variable "flow_log_bucket_arn" {
-  description = "S3 destination ARN, required for production example"
-  type        = string
-  default     = null
-}
-
 variable "interface_endpoints" {
   description = "Optional service suffixes e.g. ecr.api, ecr.dkr, logs, sts, eks-auth"
   type        = set(string)
   default     = []
+}
+
+variable "flow_log_bucket_arn" {
+  description = "S3 destination ARN, required for production example"
+  type        = string
+  default     = null
 }
 
 variable "tags" {

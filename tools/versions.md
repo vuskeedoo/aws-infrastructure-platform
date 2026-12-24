@@ -12,7 +12,7 @@ To upgrade a binary update the release version and both SHA-256 values from its 
 
 ## Provider updates
 
-The AWS provider is shared across roots. A partial version bump can leave examples pinned to incompatible releases. Dependabot handles actions and Python dependencies. The monthly provider workflow queries the official registry and writes a report without modifying the default branch.
+The AWS provider is shared across roots. A partial version bump can leave examples pinned to incompatible releases. The repository owner opens pull requests for GitHub Actions and Python updates. Scheduled Dependabot version PRs are disabled. The monthly provider workflow queries the official registry and writes a report without modifying the default branch.
 
 1. Run `python tools/providers.py --report` and review the upstream release notes.
 2. Edit [providers.json](providers.json) once. Run `python tools/providers.py --sync`. This asks Terraform for signed Linux and Windows checksums, then updates all matching roots.

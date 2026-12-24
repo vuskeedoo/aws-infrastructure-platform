@@ -11,7 +11,14 @@ variable "topic_arn" {
 variable "thresholds" {
   description = "Metric alarm thresholds"
   type        = map(number)
-  default     = { "CPUUtilization" : 85, "DatabaseConnections" : 400, "FreeableMemory" : 536870912, "ReadLatency" : 0.05, "WriteLatency" : 0.05 }
+
+  default = {
+    "CPUUtilization"      = 85
+    "DatabaseConnections" = 400
+    "FreeableMemory"      = 536870912
+    "ReadLatency"         = 0.05
+    "WriteLatency"        = 0.05
+  }
 }
 
 variable "tags" {

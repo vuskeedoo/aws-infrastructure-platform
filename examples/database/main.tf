@@ -1,8 +1,18 @@
-provider "aws" { region = "us-west-2" }
-variable "vpc" { type = string }
-variable "subnets" { type = list(string) }
+variable "vpc" {
+  type = string
+}
+
+variable "subnets" {
+  type = list(string)
+}
+
+provider "aws" {
+  region = "us-west-2"
+}
+
 module "orders" {
-  source          = "../../modules/database"
+  source = "../../modules/database"
+
   name            = "orders"
   environment     = "prod"
   deployment_type = "aurora"
@@ -12,4 +22,7 @@ module "orders" {
   subnet_ids      = var.subnets
   zones           = ["us-west-2a", "us-west-2b"]
 }
-output "endpoint" { value = module.orders.endpoint }
+
+output "endpoint" {
+  value = module.orders.endpoint
+}

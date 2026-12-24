@@ -1,5 +1,6 @@
 resource "aws_cloudwatch_metric_alarm" "db" {
-  for_each            = var.thresholds
+  for_each = var.thresholds
+
   alarm_name          = "${var.identifier}-${each.key}"
   namespace           = "AWS/RDS"
   metric_name         = each.key
