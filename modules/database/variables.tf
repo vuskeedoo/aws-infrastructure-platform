@@ -1,12 +1,7 @@
-# Database and engine
-variable "name" {
-  description = "Stable resource identifier"
-  type        = string
-}
-
-variable "environment" {
-  description = "dev, stage or prod"
-  type        = string
+variable "client_security_groups" {
+  description = "Allowed client security group IDs"
+  type        = list(string)
+  default     = []
 }
 
 variable "deployment_type" {
@@ -26,16 +21,14 @@ variable "engine_version" {
   type        = string
 }
 
-variable "family" {
-  description = "Parameter group family matching engine major and topology"
+variable "environment" {
+  description = "dev, stage or prod"
   type        = string
 }
 
-# Topology and capacity
-variable "topology" {
-  description = "RDS single, standby or cluster"
+variable "family" {
+  description = "Parameter group family matching engine major and topology"
   type        = string
-  default     = "standby"
 }
 
 variable "instance_class" {
@@ -48,6 +41,29 @@ variable "instance_count" {
   description = "Number of Aurora instances"
   type        = number
   default     = 2
+}
+
+variable "kms_key_arn" {
+  description = "Optional KMS encryption key"
+  type        = string
+  default     = null
+}
+
+variable "monitoring_role_arn" {
+  description = "Optional Enhanced Monitoring role"
+  type        = string
+  default     = null
+}
+
+variable "name" {
+  description = "Stable resource identifier"
+  type        = string
+}
+
+variable "proxy_secret_arn" {
+  description = "Enable proxy using a separate application secret"
+  type        = string
+  default     = null
 }
 
 variable "serverless" {
@@ -63,50 +79,29 @@ variable "serverless" {
   default = null
 }
 
-# Networking
-variable "vpc_id" {
-  description = "Existing VPC ID"
-  type        = string
-}
-
 variable "subnet_ids" {
   description = "Private subnet IDs across availability zones"
   type        = list(string)
-}
-
-variable "zones" {
-  description = "Zones in subnet order"
-  type        = list(string)
-}
-
-variable "client_security_groups" {
-  description = "Allowed client security group IDs"
-  type        = list(string)
-  default     = []
-}
-
-# Encryption and proxy credentials
-variable "kms_key_arn" {
-  description = "Optional KMS encryption key"
-  type        = string
-  default     = null
-}
-
-variable "proxy_secret_arn" {
-  description = "Enable proxy using a separate application secret"
-  type        = string
-  default     = null
-}
-
-# Monitoring and tags
-variable "monitoring_role_arn" {
-  description = "Optional Enhanced Monitoring role"
-  type        = string
-  default     = null
 }
 
 variable "tags" {
   description = "Additional resource tags"
   type        = map(string)
   default     = {}
+}
+
+variable "topology" {
+  description = "RDS single, standby or cluster"
+  type        = string
+  default     = "standby"
+}
+
+variable "vpc_id" {
+  description = "Existing VPC ID"
+  type        = string
+}
+
+variable "zones" {
+  description = "Zones in subnet order"
+  type        = list(string)
 }

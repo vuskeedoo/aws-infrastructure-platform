@@ -7,13 +7,16 @@ from kubernetes import client, config, watch
 
 
 def main():
+    """Stream selected event fields and resume from the last resource version."""
     config.load_incluster_config()
     api = client.CoreV1Api()
     rv = None
     while True:
         try:
             for change in watch.Watch().stream(
-                api.list_event_for_all_namespaces, resource_version=rv, timeout_seconds=240
+                api.list_event_for_all_namespaces,
+                resource_version=rv,
+                timeout_seconds=240,
             ):
                 event = change["object"]
                 rv = event.metadata.resource_version

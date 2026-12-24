@@ -12,13 +12,17 @@ stop = threading.Event()
 
 
 def process(message):
+    """Compute a stable identifier for a job without exposing the payload."""
     payload = json.loads(message["Body"])
     # Deterministic work. For external writes persist the idempotency key first.
     return hashlib.sha256(str(payload["job_id"]).encode()).hexdigest()
 
 
 def consume(client, url):
-    result = client.receive_message(QueueUrl=url, WaitTimeSeconds=15, MaxNumberOfMessages=1)
+    """Poll the queue and acknowledge successfully processed jobs."""
+    result = client.receive_message(
+        QueueUrl=url, WaitTimeSeconds=15, MaxNumberOfMessages=1
+    )
     for m in result.get("Messages", []):
         try:
             key = process(m)

@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 def response(path):
+    """Return the status and JSON body for a request path."""
     if path in ("/health", "/ready"):
         return 200, {"ok": True}
     if path == "/":
@@ -14,7 +15,11 @@ def response(path):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
+    """Serve the API and record only the request method."""
+
+    # BaseHTTPRequestHandler dispatches GET by this exact method name.
+    def do_GET(self):  # pylint: disable=invalid-name
+        """Send a JSON response for the requested path."""
         status, body = response(self.path.split("?")[0])
         payload = json.dumps(body).encode()
         self.send_response(status)
@@ -23,7 +28,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(payload)
 
-    def log_message(self, fmt, *args):
+    def log_message(self, *_args, **_kwargs):
+        """Omit query strings and request details from access logs."""
         print(json.dumps({"request": "api", "method": self.command}))
 
 

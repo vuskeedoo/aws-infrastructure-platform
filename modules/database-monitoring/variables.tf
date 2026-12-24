@@ -3,9 +3,10 @@ variable "identifier" {
   type        = string
 }
 
-variable "topic_arn" {
-  description = "Notification topic ARN"
-  type        = string
+variable "tags" {
+  description = "Additional resource tags"
+  type        = map(string)
+  default     = {}
 }
 
 variable "thresholds" {
@@ -21,8 +22,7 @@ variable "thresholds" {
   }
 }
 
-variable "tags" {
-  description = "Additional resource tags"
-  type        = map(string)
-  default     = {}
+variable "topic_arn" {
+  description = "Notification topic ARN"
+  type        = string
 }

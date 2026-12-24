@@ -1,18 +1,12 @@
-variable "cluster" {
-  description = "EKS cluster name"
-  type        = string
-}
-
 variable "addon_version" {
   description = "Validated add-on version"
   type        = string
   default     = null
 }
 
-variable "retention" {
-  description = "Log retention in days"
-  type        = number
-  default     = 30
+variable "cluster" {
+  description = "EKS cluster name"
+  type        = string
 }
 
 variable "kms_key_arn" {
@@ -21,10 +15,10 @@ variable "kms_key_arn" {
   default     = null
 }
 
-variable "thresholds" {
-  description = "Percent thresholds"
-  type        = map(number)
-  default     = { "node_cpu_utilization" = 85, "node_memory_utilization" = 90 }
+variable "retention" {
+  description = "Log retention in days"
+  type        = number
+  default     = 30
 }
 
 variable "sns_key_arn" {
@@ -36,4 +30,10 @@ variable "tags" {
   description = "Additional resource tags"
   type        = map(string)
   default     = {}
+}
+
+variable "thresholds" {
+  description = "Percent thresholds"
+  type        = map(number)
+  default     = { "node_cpu_utilization" = 85, "node_memory_utilization" = 90 }
 }

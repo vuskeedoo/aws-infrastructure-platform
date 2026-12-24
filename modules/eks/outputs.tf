@@ -3,14 +3,19 @@ output "cluster_name" {
   value       = aws_eks_cluster.this.name
 }
 
+output "cluster_security_group_id" {
+  description = "Cluster security group id"
+  value       = aws_eks_cluster.this.vpc_config[0].cluster_security_group_id
+}
+
 output "endpoint" {
   description = "Endpoint"
   value       = aws_eks_cluster.this.endpoint
 }
 
-output "cluster_security_group_id" {
-  description = "Cluster security group id"
-  value       = aws_eks_cluster.this.vpc_config[0].cluster_security_group_id
+output "group_names" {
+  description = "Group names"
+  value       = keys(module.group)
 }
 
 output "node_role_arn" {
@@ -21,9 +26,4 @@ output "node_role_arn" {
 output "node_role_name" {
   description = "Node role name"
   value       = aws_iam_role.nodes.name
-}
-
-output "group_names" {
-  description = "Group names"
-  value       = keys(module.group)
 }
