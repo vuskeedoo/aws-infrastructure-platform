@@ -54,7 +54,7 @@ From this directory run `terraform init -backend=false`, then `terraform test`. 
 | <a name="input_monitoring_role_arn"></a> [monitoring\_role\_arn](#input\_monitoring\_role\_arn) | Optional Enhanced Monitoring role | `string` | `null` | no |
 | <a name="input_name"></a> [name](#input\_name) | Stable resource identifier | `string` | n/a | yes |
 | <a name="input_proxy_secret_arn"></a> [proxy\_secret\_arn](#input\_proxy\_secret\_arn) | Enable proxy using a separate application secret | `string` | `null` | no |
-| <a name="input_serverless"></a> [serverless](#input\_serverless) | Optional Aurora capacity | `object({ min = number, max = number, idle_seconds = optional(number, 1800), supports_zero = optional(bool, false) })` | `null` | no |
+| <a name="input_serverless"></a> [serverless](#input\_serverless) | Optional Aurora capacity | <pre>object({<br/>    min           = number<br/>    max           = number<br/>    idle_seconds  = optional(number, 1800)<br/>    supports_zero = optional(bool, false)<br/>  })</pre> | `null` | no |
 | <a name="input_subnet_ids"></a> [subnet\_ids](#input\_subnet\_ids) | Private subnet IDs across availability zones | `list(string)` | n/a | yes |
 | <a name="input_tags"></a> [tags](#input\_tags) | Additional resource tags | `map(string)` | `{}` | no |
 | <a name="input_topology"></a> [topology](#input\_topology) | RDS single, standby or cluster | `string` | `"standby"` | no |

@@ -18,8 +18,10 @@ if not set(PINS) <= {"aws", "helm"} or not all(
 
 
 def requirements(names):
-    lines = ["terraform {", '  required_version = ">= 1.11, < 2.0"', "  required_providers {"]
-    for name in sorted(names):
+    lines = ["terraform {", '  required_version = ">= 1.11, < 2.0"', "", "  required_providers {"]
+    for index, name in enumerate(sorted(names)):
+        if index:
+            lines.append("")
         lines += [
             "    " + name + " = {",
             f'      source  = "hashicorp/{name}"',

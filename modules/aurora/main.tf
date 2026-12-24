@@ -7,8 +7,10 @@ resource "aws_rds_cluster" "this" {
   engine                          = local.pg ? "aurora-postgresql" : "aurora-mysql"
   engine_mode                     = "provisioned"
   enabled_cloudwatch_logs_exports = local.pg ? ["postgresql"] : ["error", "slowquery"]
+
   dynamic "serverlessv2_scaling_configuration" {
     for_each = var.serverless == null ? [] : [var.serverless]
+
     content {
       min_capacity             = var.serverless.min
       max_capacity             = var.serverless.max
@@ -23,8 +25,10 @@ resource "aws_rds_cluster" "this" {
   snapshot_identifier             = var.snapshot_id
   preferred_maintenance_window    = var.maintenance_window
   preferred_backup_window         = "03:00-04:00"
+
   dynamic "restore_to_point_in_time" {
     for_each = var.restore_source == null ? [] : [var.restore_source]
+
     content {
       source_cluster_identifier  = restore_to_point_in_time.value
       use_latest_restorable_time = true
@@ -45,19 +49,41 @@ resource "aws_rds_cluster" "this" {
   final_snapshot_identifier           = var.protect ? "${var.name}-final" : null
   apply_immediately                   = false
 
-
-
   tags = var.tags
+
   lifecycle {
     precondition {
-      condition     = var.instance_count >= 1 && (var.serverless == null ? true : (var.serverless.min <= var.serverless.max && var.serverless.max >= 1 && var.serverless.max <= 256 && var.serverless.min >= 0 && floor(var.serverless.min * 2) == var.serverless.min * 2 && floor(var.serverless.max * 2) == var.serverless.max * 2 && (var.serverless.min > 0 || (var.serverless.supports_zero && var.engine_version != null && var.serverless.idle_seconds >= 300 && var.serverless.idle_seconds <= 86400)))) && contains(["postgres", "mysql"], var.engine) && var.retention >= 1 && var.retention <= 35 && !(var.restore_source != null && var.snapshot_id != null)
+      condition = (
+        var.instance_count >= 1 &&
+        (var.serverless == null ? true : (
+          var.serverless.min <= var.serverless.max &&
+          var.serverless.max >= 1 &&
+          var.serverless.max <= 256 &&
+          var.serverless.min >= 0 &&
+          floor(var.serverless.min * 2) == var.serverless.min * 2 &&
+          floor(var.serverless.max * 2) == var.serverless.max * 2 &&
+          (
+            var.serverless.min > 0 || (
+              var.serverless.supports_zero &&
+              var.engine_version != null &&
+              var.serverless.idle_seconds >= 300 &&
+              var.serverless.idle_seconds <= 86400
+            )
+          )
+        )) &&
+        contains(["postgres", "mysql"], var.engine) &&
+        var.retention >= 1 &&
+        var.retention <= 35 &&
+        !(var.restore_source != null && var.snapshot_id != null)
+      )
       error_message = "Check ACUs, auto-pause support, instance count, engine, backup retention and mutually exclusive restore paths."
     }
   }
-
 }
+
 resource "aws_rds_cluster_instance" "member" {
-  count                        = var.instance_count
+  count = var.instance_count
+
   identifier                   = "${var.name}-${count.index + 1}"
   cluster_identifier           = aws_rds_cluster.this.id
   engine                       = aws_rds_cluster.this.engine

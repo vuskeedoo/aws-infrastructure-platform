@@ -1,3 +1,4 @@
+# Database and engine
 variable "name" {
   description = "Stable resource identifier"
   type        = string
@@ -15,6 +16,38 @@ variable "engine_version" {
   default     = null
 }
 
+variable "parameter_group" {
+  description = "Engine-compatible custom parameter group for TLS and logs"
+  type        = string
+  default     = null
+}
+
+# Instance capacity
+variable "topology" {
+  description = "single, standby or cluster"
+  type        = string
+  default     = "standby"
+}
+
+variable "instance_class" {
+  description = "Compute class"
+  type        = string
+  default     = "db.r6g.large"
+}
+
+variable "storage_gib" {
+  description = "Initial gp3 volume size"
+  type        = number
+  default     = 100
+}
+
+variable "max_storage_gib" {
+  description = "Maximum instance storage"
+  type        = number
+  default     = 500
+}
+
+# Networking and encryption
 variable "subnet_group" {
   description = "Private subnet group name"
   type        = string
@@ -31,22 +64,17 @@ variable "kms_key_arn" {
   default     = null
 }
 
-variable "instance_class" {
-  description = "Compute class"
-  type        = string
-  default     = "db.r6g.large"
-}
-
+# Backups, recovery and deletion protection
 variable "retention" {
   description = "Backup retention in days"
   type        = number
   default     = 7
 }
 
-variable "protect" {
-  description = "Protect deletion and require a final snapshot"
-  type        = bool
-  default     = true
+variable "backup_region" {
+  description = "Optional supported cross-region automated backup replication destination"
+  type        = string
+  default     = null
 }
 
 variable "snapshot_id" {
@@ -61,10 +89,17 @@ variable "restore_source" {
   default     = null
 }
 
-variable "parameter_group" {
-  description = "Engine-compatible custom parameter group for TLS and logs"
+variable "protect" {
+  description = "Protect deletion and require a final snapshot"
+  type        = bool
+  default     = true
+}
+
+# Maintenance, monitoring and tags
+variable "maintenance_window" {
+  description = "UTC maintenance window"
   type        = string
-  default     = null
+  default     = "sun:05:00-sun:06:00"
 }
 
 variable "monitoring_role_arn" {
@@ -73,38 +108,8 @@ variable "monitoring_role_arn" {
   default     = null
 }
 
-variable "maintenance_window" {
-  description = "UTC maintenance window"
-  type        = string
-  default     = "sun:05:00-sun:06:00"
-}
-
 variable "tags" {
   description = "Additional resource tags"
   type        = map(string)
   default     = {}
-}
-
-variable "topology" {
-  description = "single, standby or cluster"
-  type        = string
-  default     = "standby"
-}
-
-variable "storage_gib" {
-  description = "Initial gp3 volume size"
-  type        = number
-  default     = 100
-}
-
-variable "max_storage_gib" {
-  description = "Maximum instance storage"
-  type        = number
-  default     = 500
-}
-
-variable "backup_region" {
-  description = "Optional supported cross-region automated backup replication destination"
-  type        = string
-  default     = null
 }

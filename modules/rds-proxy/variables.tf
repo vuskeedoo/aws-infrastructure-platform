@@ -1,3 +1,4 @@
+# Database target
 variable "name" {
   description = "Stable resource identifier"
   type        = string
@@ -7,6 +8,23 @@ variable "engine" {
   description = "postgres or mysql"
   type        = string
   default     = "postgres"
+}
+
+variable "cluster" {
+  description = "Cluster target instead of an instance"
+  type        = bool
+  default     = true
+}
+
+# Connectivity and credentials
+variable "subnet_ids" {
+  description = "Private subnet IDs across availability zones"
+  type        = list(string)
+}
+
+variable "security_groups" {
+  description = "Database security group IDs"
+  type        = list(string)
 }
 
 variable "secret_arn" {
@@ -20,22 +38,7 @@ variable "key_arn" {
   default     = null
 }
 
-variable "subnet_ids" {
-  description = "Private subnet IDs across availability zones"
-  type        = list(string)
-}
-
-variable "security_groups" {
-  description = "Database security group IDs"
-  type        = list(string)
-}
-
-variable "cluster" {
-  description = "Cluster target instead of an instance"
-  type        = bool
-  default     = true
-}
-
+# Connection pool
 variable "max_connections_percent" {
   description = "Proxy pool share of max_connections"
   type        = number
@@ -48,6 +51,7 @@ variable "idle_timeout" {
   default     = 900
 }
 
+# Resource tags
 variable "tags" {
   description = "Additional resource tags"
   type        = map(string)

@@ -1,10 +1,13 @@
 version: 2
 updates:
+  # The owner opens dependency PRs manually. Keep vulnerability alerts enabled.
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
   - package-ecosystem: pip
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly

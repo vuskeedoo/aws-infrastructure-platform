@@ -5,7 +5,8 @@ locals {
 }
 
 resource "aws_db_instance" "this" {
-  count                           = var.topology == "cluster" ? 0 : 1
+  count = var.topology == "cluster" ? 0 : 1
+
   identifier                      = var.name
   engine                          = var.engine
   engine_version                  = var.engine_version
@@ -21,8 +22,10 @@ resource "aws_db_instance" "this" {
   enabled_cloudwatch_logs_exports = local.logs
   maintenance_window              = var.maintenance_window
   backup_window                   = "03:00-04:00"
+
   dynamic "restore_to_point_in_time" {
     for_each = var.restore_source == null ? [] : [var.restore_source]
+
     content {
       source_db_instance_identifier = restore_to_point_in_time.value
       use_latest_restorable_time    = true
@@ -46,16 +49,24 @@ resource "aws_db_instance" "this" {
   monitoring_role_arn                 = var.monitoring_role_arn
   performance_insights_enabled        = true
   tags                                = var.tags
+
   lifecycle {
     precondition {
-      condition     = contains(["single", "standby"], var.topology) && contains(["postgres", "mysql"], var.engine) && var.retention >= 1 && var.retention <= 35 && !(var.restore_source != null && var.snapshot_id != null)
+      condition = (
+        contains(["single", "standby"], var.topology) &&
+        contains(["postgres", "mysql"], var.engine) &&
+        var.retention >= 1 &&
+        var.retention <= 35 &&
+        !(var.restore_source != null && var.snapshot_id != null)
+      )
       error_message = "Check engine, backup retention and mutually exclusive restore paths."
     }
   }
-
 }
+
 resource "aws_rds_cluster" "this" {
-  count                           = var.topology == "cluster" ? 1 : 0
+  count = var.topology == "cluster" ? 1 : 0
+
   engine                          = var.engine
   db_cluster_instance_class       = var.instance_class
   storage_type                    = "gp3"
@@ -69,8 +80,10 @@ resource "aws_rds_cluster" "this" {
   snapshot_identifier             = var.snapshot_id
   preferred_maintenance_window    = var.maintenance_window
   preferred_backup_window         = "03:00-04:00"
+
   dynamic "restore_to_point_in_time" {
     for_each = var.restore_source == null ? [] : [var.restore_source]
+
     content {
       source_cluster_identifier  = restore_to_point_in_time.value
       use_latest_restorable_time = true
@@ -94,16 +107,24 @@ resource "aws_rds_cluster" "this" {
   monitoring_role_arn                 = var.monitoring_role_arn
   performance_insights_enabled        = true
   tags                                = var.tags
+
   lifecycle {
     precondition {
-      condition     = var.backup_region == null && contains(["postgres", "mysql"], var.engine) && var.retention >= 1 && var.retention <= 35 && !(var.restore_source != null && var.snapshot_id != null)
+      condition = (
+        var.backup_region == null &&
+        contains(["postgres", "mysql"], var.engine) &&
+        var.retention >= 1 &&
+        var.retention <= 35 &&
+        !(var.restore_source != null && var.snapshot_id != null)
+      )
       error_message = "Check engine, backup retention and mutually exclusive restore paths."
     }
   }
-
 }
+
 resource "aws_db_instance_automated_backups_replication" "replica" {
-  count                  = var.backup_region == null || var.topology == "cluster" ? 0 : 1
+  count = var.backup_region == null || var.topology == "cluster" ? 0 : 1
+
   region                 = var.backup_region
   source_db_instance_arn = aws_db_instance.this[0].arn
   retention_period       = var.retention
