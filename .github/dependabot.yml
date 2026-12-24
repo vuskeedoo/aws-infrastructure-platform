@@ -8,12 +8,3 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  - package-ecosystem: terraform
-    directories:
-      - "/modules/*"
-      - "/examples/*"
-    schedule:
-      interval: monthly
-    groups:
-      providers:
-        patterns: ["*"]

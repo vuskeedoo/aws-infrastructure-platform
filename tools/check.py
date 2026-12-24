@@ -32,6 +32,7 @@ def run(*cmd, cwd=ROOT, capture=False):
 
 
 def fmt():
+    run(PY, "tools/providers.py")
     run("terraform", "fmt", "-check", "-recursive")
     run(PY, "-m", "ruff", "check", ".")
     run(PY, "-m", "ruff", "format", "--check", ".")
