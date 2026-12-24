@@ -1,3 +1,4 @@
+---
 argocd:
   repository: https://argoproj.github.io/argo-helm
   chart: argo-cd
@@ -32,4 +33,4 @@ monitoring:
         type: ClusterIP
     kube-state-metrics:
       metricLabelsAllowlist:
-      - nodes=[karpenter.sh/capacity-type]
+        - nodes=[karpenter.sh/capacity-type]

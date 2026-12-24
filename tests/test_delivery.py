@@ -1,3 +1,5 @@
+"""Check deployment routing and approval dependencies."""
+
 from pathlib import Path
 
 import pytest
@@ -16,12 +18,17 @@ from tools.route import ROUTES
     ],
 )
 def test_routes(mode, expected):
+    """Check the ordered destinations for each deployment mode."""
     assert ROUTES[mode] == expected.split()
 
 
 def test_no_gate_bypass():
+    """Require checks and previous stages to succeed before deployment."""
+
     def wf(name):
-        return yaml.safe_load(Path(".github/workflows", name + ".yml").read_text())["jobs"]
+        return yaml.safe_load(
+            Path(".github/workflows", name + ".yml").read_text(encoding="utf-8")
+        )["jobs"]
 
     p = wf("pipeline")
     assert p["route"]["needs"] == "gate" and "ENABLE_AWS_DEPLOY" in p["route"]["if"]

@@ -11,19 +11,30 @@ ENV = ("dev", "stage", "prod")
 
 
 def manifest(api, kind, name, **fields):
+    """Build the metadata and fields for a Kubernetes resource."""
     meta = {"name": name}
-    if kind not in {"Namespace", "ClusterRole", "ClusterRoleBinding", "EC2NodeClass", "NodePool"}:
+    if kind not in {
+        "Namespace",
+        "ClusterRole",
+        "ClusterRoleBinding",
+        "EC2NodeClass",
+        "NodePool",
+    }:
         meta["namespace"] = "platform"
     return {"apiVersion": api, "kind": kind, "metadata": meta, **fields}
 
 
 def load(env):
-    cfg = yaml.safe_load(Path("environments", env, "settings.yaml").read_text())
+    """Load and validate settings for one environment."""
+    cfg = yaml.safe_load(
+        Path("environments", env, "settings.yaml").read_text(encoding="utf-8")
+    )
     validate(cfg, env)
     return cfg
 
 
 def validate(c, env):
+    """Check the environment identity, scaling bounds and node policy."""
     if env not in ENV or env != c["environment"] or c["tags"]["Environment"] != env:
         raise ValueError("Environment mismatch")
     s = c["scaling"]
@@ -50,13 +61,18 @@ def validate(c, env):
     if s["worker"]["maximum"] < 1 or s["worker"]["minimum"] > s["worker"]["maximum"]:
         raise ValueError("Worker bounds")
     if (
-        not set(yaml.safe_load(Path("config/tags/defaults.yaml").read_text())["required_tags"])
+        not set(
+            yaml.safe_load(
+                Path("config/tags/defaults.yaml").read_text(encoding="utf-8")
+            )["required_tags"]
+        )
         <= c["tags"].keys()
     ):
         raise ValueError("Incomplete tags")
 
 
 def base():
+    """Yield the resources shared across all environments."""
     m = manifest
     ns = m("v1", "Namespace", "platform")
     ns["metadata"]["labels"] = {"pod-security.kubernetes.io/enforce": "restricted"}
@@ -67,7 +83,9 @@ def base():
         "rbac.authorization.k8s.io/v1",
         "ClusterRole",
         "platform-event-reader",
-        rules=[{"apiGroups": [""], "resources": ["events"], "verbs": ["list", "watch"]}],
+        rules=[
+            {"apiGroups": [""], "resources": ["events"], "verbs": ["list", "watch"]}
+        ],
     )
     yield m(
         "rbac.authorization.k8s.io/v1",
@@ -78,7 +96,9 @@ def base():
             "kind": "ClusterRole",
             "name": "platform-event-reader",
         },
-        subjects=[{"kind": "ServiceAccount", "name": "events", "namespace": "platform"}],
+        subjects=[
+            {"kind": "ServiceAccount", "name": "events", "namespace": "platform"}
+        ],
     )
     yield m(
         "networking.k8s.io/v1",
@@ -98,7 +118,9 @@ def base():
                     "from": [
                         {
                             "namespaceSelector": {
-                                "matchLabels": {"kubernetes.io/metadata.name": "ingress"}
+                                "matchLabels": {
+                                    "kubernetes.io/metadata.name": "ingress"
+                                }
                             }
                         },
                         {"podSelector": {}},
@@ -123,6 +145,7 @@ def base():
 
 
 def workload(c, name, queue):
+    """Build a deployment or canary rollout for one application."""
     api = name == "api"
     e = name == "events"
     labels = {"app": name}
@@ -197,11 +220,14 @@ def workload(c, name, queue):
 
 
 def objects(c):
+    """Yield node provisioning, workload and scaling objects in render order."""
     m = manifest
     name = c["name"]
     queue = f"https://sqs.{c['region']}.amazonaws.com/{c['account']}/{name}-work"
     s = c["scaling"]
-    tags = yaml.safe_load(Path("config/tags/defaults.yaml").read_text())["default_tags"]
+    tags = yaml.safe_load(
+        Path("config/tags/defaults.yaml").read_text(encoding="utf-8")
+    )["default_tags"]
     yield m(
         "karpenter.k8s.aws/v1",
         "EC2NodeClass",
@@ -240,7 +266,11 @@ def objects(c):
             }.items()
         ]
         reqs.append(
-            {"key": "karpenter.k8s.aws/instance-generation", "operator": "Gt", "values": ["5"]}
+            {
+                "key": "karpenter.k8s.aws/instance-generation",
+                "operator": "Gt",
+                "values": ["5"],
+            }
         )
         yield m(
             "karpenter.sh/v1",
@@ -262,9 +292,9 @@ def objects(c):
                     },
                 },
                 "disruption": {
-                    "consolidationPolicy": "WhenEmpty"
-                    if key == "critical"
-                    else "WhenEmptyOrUnderutilized",
+                    "consolidationPolicy": (
+                        "WhenEmpty" if key == "critical" else "WhenEmptyOrUnderutilized"
+                    ),
                     "consolidateAfter": p["consolidate_after"],
                     "budgets": [{"nodes": p["disruption"]}],
                 },
@@ -315,7 +345,10 @@ def objects(c):
                         "type": "Resource",
                         "resource": {
                             "name": k,
-                            "target": {"type": "Utilization", "averageUtilization": a[k]},
+                            "target": {
+                                "type": "Utilization",
+                                "averageUtilization": a[k],
+                            },
                         },
                     }
                     for k in ("cpu", "memory")
@@ -356,6 +389,7 @@ def objects(c):
 
 
 def outputs(env):
+    """Map each generated manifest path to its expected YAML stream."""
     cfg = load(env)
     path = Path("gitops/overlays", env)
 
@@ -371,10 +405,11 @@ def outputs(env):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--check", action="store_true")
-    for env in ENV:
-        for f, data in outputs(env).items():
-            if cli.parse_args().check:
-                if data != f.read_text():
+    check = cli.parse_args().check
+    for environment in ENV:
+        for f, data in outputs(environment).items():
+            if check:
+                if data != f.read_text(encoding="utf-8"):
                     raise SystemExit(f"Regenerate {f} with python tools/render.py")
             else:
                 f.write_text(data, encoding="utf8", newline="\n")

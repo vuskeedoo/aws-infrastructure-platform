@@ -66,7 +66,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "Nodes · CPU",
+      "title": "Nodes \u00b7 CPU",
       "type": "timeseries",
       "gridPos": {
         "x": 0,
@@ -124,7 +124,7 @@
     },
     {
       "id": 2,
-      "title": "Nodes · memory",
+      "title": "Nodes \u00b7 memory",
       "type": "timeseries",
       "gridPos": {
         "x": 12,
@@ -182,7 +182,7 @@
     },
     {
       "id": 3,
-      "title": "Pods · CPU",
+      "title": "Pods \u00b7 CPU",
       "type": "timeseries",
       "gridPos": {
         "x": 0,
@@ -242,7 +242,7 @@
     },
     {
       "id": 4,
-      "title": "Pods · working set",
+      "title": "Pods \u00b7 working set",
       "type": "timeseries",
       "gridPos": {
         "x": 12,
@@ -482,7 +482,7 @@
     },
     {
       "id": 8,
-      "title": "Ready capacity · node count",
+      "title": "Ready capacity \u00b7 node count",
       "type": "timeseries",
       "gridPos": {
         "x": 12,
@@ -592,7 +592,7 @@
     },
     {
       "id": 10,
-      "title": "Pod logs · errors",
+      "title": "Pod logs \u00b7 errors",
       "type": "logs",
       "gridPos": {
         "x": 12,

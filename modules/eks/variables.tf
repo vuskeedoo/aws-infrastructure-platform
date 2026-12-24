@@ -1,13 +1,13 @@
-# Cluster
-variable "name" {
-  description = "Stable resource identifier"
-  type        = string
-}
+variable "access" {
+  description = "Scoped role bindings"
 
-variable "kubernetes_version" {
-  description = "Supported EKS minor version"
-  type        = string
-  default     = "1.35"
+  type = map(object({
+    role_arn   = string
+    namespaces = list(string)
+    edit       = optional(bool, false)
+  }))
+
+  default = {}
 }
 
 variable "addons" {
@@ -23,16 +23,9 @@ variable "addons" {
   }
 }
 
-# Networking and encryption
-variable "subnet_ids" {
-  description = "Private subnet IDs across availability zones"
-  type        = list(string)
-}
-
-variable "public_cidrs" {
-  description = "Explicit operator CIDRs, empty keeps private access only"
-  type        = list(string)
-  default     = []
+variable "admin_role_arn" {
+  description = "Pre-existing platform administrator role"
+  type        = string
 }
 
 variable "kms_key_arn" {
@@ -41,37 +34,17 @@ variable "kms_key_arn" {
   default     = null
 }
 
-# Administrator and workload access
-variable "admin_role_arn" {
-  description = "Pre-existing platform administrator role"
+variable "kubernetes_version" {
+  description = "Supported EKS minor version"
+  type        = string
+  default     = "1.35"
+}
+
+variable "name" {
+  description = "Stable resource identifier"
   type        = string
 }
 
-variable "access" {
-  description = "Scoped role bindings"
-
-  type = map(object({
-    role_arn   = string
-    namespaces = list(string)
-    edit       = optional(bool, false)
-  }))
-
-  default = {}
-}
-
-variable "pod_roles" {
-  description = "Workload identities"
-
-  type = map(object({
-    namespace       = string
-    service_account = string
-    role_arn        = string
-  }))
-
-  default = {}
-}
-
-# Managed capacity
 variable "node_groups" {
   description = "Named managed node groups"
 
@@ -112,7 +85,29 @@ variable "node_groups" {
   }
 }
 
-# Resource tags
+variable "pod_roles" {
+  description = "Workload identities"
+
+  type = map(object({
+    namespace       = string
+    service_account = string
+    role_arn        = string
+  }))
+
+  default = {}
+}
+
+variable "public_cidrs" {
+  description = "Explicit operator CIDRs, empty keeps private access only"
+  type        = list(string)
+  default     = []
+}
+
+variable "subnet_ids" {
+  description = "Private subnet IDs across availability zones"
+  type        = list(string)
+}
+
 variable "tags" {
   description = "Additional resource tags"
   type        = map(string)

@@ -3,25 +3,20 @@ variable "cluster" {
   type        = string
 }
 
+variable "kms_key_arn" {
+  description = "Optional EBS key"
+  type        = string
+  default     = null
+}
+
 variable "name" {
   description = "Stable resource identifier"
   type        = string
 }
 
-variable "subnet_ids" {
-  description = "Private subnet IDs across availability zones"
-  type        = list(string)
-}
-
 variable "role_arn" {
   description = "Node role"
   type        = string
-}
-
-variable "kms_key_arn" {
-  description = "Optional EBS key"
-  type        = string
-  default     = null
 }
 
 variable "settings" {
@@ -52,6 +47,11 @@ variable "settings" {
     })), {})
     external_scaler = optional(bool, false)
   })
+}
+
+variable "subnet_ids" {
+  description = "Private subnet IDs across availability zones"
+  type        = list(string)
 }
 
 variable "tags" {

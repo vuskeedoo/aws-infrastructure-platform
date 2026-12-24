@@ -1,3 +1,4 @@
+---
 version: 2
 updates:
   # The owner opens version update PRs manually. Alerts are managed separately.

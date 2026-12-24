@@ -1,8 +1,9 @@
+---
 name: company-platform-dev
 region: us-west-2
 zones:
-- us-west-2a
-- us-west-2b
+  - us-west-2a
+  - us-west-2b
 environment: dev
 cidr: 10.20.0.0/16
 nat: single
@@ -33,8 +34,8 @@ managed_node_groups:
     desired_size: 2
     max_size: 4
     instance_types:
-    - m6i.large
-    - m6a.large
+      - m6i.large
+      - m6a.large
     capacity_type: ON_DEMAND
     labels:
       workload: system
@@ -58,11 +59,11 @@ scaling:
       spot: false
       fallback: true
       categories:
-      - c
-      - m
-      - r
+        - c
+        - m
+        - r
       architectures:
-      - amd64
+        - amd64
       max_cpu: 48
       max_memory: 192Gi
       consolidate_after: 5m
@@ -72,11 +73,11 @@ scaling:
       spot: true
       fallback: true
       categories:
-      - c
-      - m
-      - r
+        - c
+        - m
+        - r
       architectures:
-      - amd64
+        - amd64
       max_cpu: 48
       max_memory: 192Gi
       consolidate_after: 5m
@@ -86,11 +87,11 @@ scaling:
       spot: true
       fallback: false
       categories:
-      - c
-      - m
-      - r
+        - c
+        - m
+        - r
       architectures:
-      - amd64
+        - amd64
       max_cpu: 48
       max_memory: 192Gi
       consolidate_after: 5m
@@ -100,9 +101,9 @@ scaling:
       spot: true
       fallback: true
       categories:
-      - r
+        - r
       architectures:
-      - amd64
+        - amd64
       max_cpu: 48
       max_memory: 192Gi
       consolidate_after: 5m
