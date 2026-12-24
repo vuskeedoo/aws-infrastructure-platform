@@ -1,0 +1,35 @@
+argocd:
+  repository: https://argoproj.github.io/argo-helm
+  chart: argo-cd
+  namespace: argocd
+  version: 10.20.13
+  values:
+    global:
+      nodeSelector:
+        workload: system
+argo-rollouts:
+  repository: https://argoproj.github.io/argo-helm
+  chart: argo-rollouts
+  namespace: argo-rollouts
+  version: 2.44.2
+keda:
+  repository: https://kedacore.github.io/charts
+  chart: keda
+  namespace: keda
+  version: 2.21.2
+  values:
+    nodeSelector:
+      workload: system
+monitoring:
+  repository: https://prometheus-community.github.io/helm-charts
+  chart: kube-prometheus-stack
+  namespace: monitoring
+  version: 96.9.5
+  values:
+    grafana:
+      enabled: true
+      service:
+        type: ClusterIP
+    kube-state-metrics:
+      metricLabelsAllowlist:
+      - nodes=[karpenter.sh/capacity-type]

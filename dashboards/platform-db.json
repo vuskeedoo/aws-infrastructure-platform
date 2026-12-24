@@ -1,0 +1,648 @@
+{
+  "uid": "platform-db",
+  "title": "RDS & Aurora | pressure and capacity",
+  "tags": [
+    "aws",
+    "platform"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "refresh": "5m",
+  "timezone": "browser",
+  "templating": {
+    "list": [
+      {
+        "type": "datasource",
+        "name": "source",
+        "query": "cloudwatch",
+        "label": "Data source"
+      },
+      {
+        "type": "textbox",
+        "name": "region",
+        "current": {
+          "text": "us-west-2",
+          "value": "us-west-2"
+        },
+        "query": "us-west-2",
+        "hide": 0
+      },
+      {
+        "type": "textbox",
+        "name": "cluster",
+        "current": {
+          "text": "company-platform-dev",
+          "value": "company-platform-dev"
+        },
+        "query": "company-platform-dev",
+        "hide": 0
+      },
+      {
+        "type": "textbox",
+        "name": "namespace",
+        "current": {
+          "text": "platform",
+          "value": "platform"
+        },
+        "query": "platform",
+        "hide": 0
+      },
+      {
+        "type": "textbox",
+        "name": "database",
+        "current": {
+          "text": "company-platform-dev-1",
+          "value": "company-platform-dev-1"
+        },
+        "query": "company-platform-dev-1",
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "CPU",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "AWS/RDS",
+          "metricName": "CPUUtilization",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "DBInstanceIdentifier": "$database"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Free memory",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "AWS/RDS",
+          "metricName": "FreeableMemory",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "DBInstanceIdentifier": "$database"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Active connections",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "AWS/RDS",
+          "metricName": "DatabaseConnections",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "DBInstanceIdentifier": "$database"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Aurora replica lag",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "AWS/RDS",
+          "metricName": "AuroraReplicaLag",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "DBInstanceIdentifier": "$database"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Read latency",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "AWS/RDS",
+          "metricName": "ReadLatency",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "DBInstanceIdentifier": "$database"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Write latency",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "AWS/RDS",
+          "metricName": "WriteLatency",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "DBInstanceIdentifier": "$database"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Read IOPS",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "AWS/RDS",
+          "metricName": "ReadIOPS",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "DBInstanceIdentifier": "$database"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "iops",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Write IOPS",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "AWS/RDS",
+          "metricName": "WriteIOPS",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "DBInstanceIdentifier": "$database"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "iops",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Serverless capacity",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "AWS/RDS",
+          "metricName": "ServerlessDatabaseCapacity",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "DBInstanceIdentifier": "$database"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "ACU utilization",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "AWS/RDS",
+          "metricName": "ACUUtilization",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "DBInstanceIdentifier": "$database"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,646 @@
+{
+  "uid": "platform-eks",
+  "title": "EKS | workload health",
+  "tags": [
+    "aws",
+    "platform"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "refresh": "5m",
+  "timezone": "browser",
+  "templating": {
+    "list": [
+      {
+        "type": "datasource",
+        "name": "source",
+        "query": "cloudwatch",
+        "label": "Data source"
+      },
+      {
+        "type": "textbox",
+        "name": "region",
+        "current": {
+          "text": "us-west-2",
+          "value": "us-west-2"
+        },
+        "query": "us-west-2",
+        "hide": 0
+      },
+      {
+        "type": "textbox",
+        "name": "cluster",
+        "current": {
+          "text": "company-platform-dev",
+          "value": "company-platform-dev"
+        },
+        "query": "company-platform-dev",
+        "hide": 0
+      },
+      {
+        "type": "textbox",
+        "name": "namespace",
+        "current": {
+          "text": "platform",
+          "value": "platform"
+        },
+        "query": "platform",
+        "hide": 0
+      },
+      {
+        "type": "textbox",
+        "name": "database",
+        "current": {
+          "text": "company-platform-dev-1",
+          "value": "company-platform-dev-1"
+        },
+        "query": "company-platform-dev-1",
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Nodes · CPU",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "ContainerInsights",
+          "metricName": "node_cpu_utilization",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "ClusterName": "$cluster"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Nodes · memory",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "ContainerInsights",
+          "metricName": "node_memory_utilization",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "ClusterName": "$cluster"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Pods · CPU",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_cpu_usage_total",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "ClusterName": "$cluster",
+            "Namespace": "$namespace",
+            "PodName": "*"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Pods · working set",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_working_set",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "ClusterName": "$cluster",
+            "Namespace": "$namespace",
+            "PodName": "*"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "CPU as % of pod limit",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_cpu_utilization_over_pod_limit",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "ClusterName": "$cluster",
+            "Namespace": "$namespace",
+            "PodName": "*"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Memory as % of pod limit",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_utilization_over_pod_limit",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "ClusterName": "$cluster",
+            "Namespace": "$namespace",
+            "PodName": "*"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Container restarts",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_number_of_container_restarts",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "ClusterName": "$cluster",
+            "Namespace": "$namespace",
+            "PodName": "*"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Ready capacity · node count",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "region": "$region",
+          "queryMode": "Metrics",
+          "namespace": "ContainerInsights",
+          "metricName": "cluster_node_count",
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "dimensions": {
+            "ClusterName": "$cluster"
+          },
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Kubernetes events",
+      "type": "logs",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "queryMode": "Logs",
+          "region": "$region",
+          "expression": "fields @timestamp, @message | filter @message like /kube_event/ | sort @timestamp desc | limit 100",
+          "logGroupNames": [
+            "/aws/containerinsights/$cluster/application"
+          ],
+          "logGroups": [
+            {
+              "name": "/aws/containerinsights/$cluster/application"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "wrapLogMessage": true,
+        "showTime": true
+      }
+    },
+    {
+      "id": 10,
+      "title": "Pod logs · errors",
+      "type": "logs",
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$source"
+          },
+          "refId": "A",
+          "queryMode": "Logs",
+          "region": "$region",
+          "expression": "fields @timestamp, kubernetes.pod_name, @message | filter kubernetes.namespace_name = \"$namespace\" and @message like /(?i)(error|exception|failed)/ | sort @timestamp desc | limit 100",
+          "logGroupNames": [
+            "/aws/containerinsights/$cluster/application"
+          ],
+          "logGroups": [
+            {
+              "name": "/aws/containerinsights/$cluster/application"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "wrapLogMessage": true,
+        "showTime": true
+      }
+    }
+  ]
+}

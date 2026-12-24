@@ -1,0 +1,26 @@
+{
+  "NodePool": {
+    "url": "https://raw.githubusercontent.com/aws/karpenter-provider-aws/v1.15.5/pkg/apis/crds/karpenter.sh_nodepools.yaml",
+    "sha256": "f93038f695635eeaca2106906dad09a16283664ae54596756580721d29b566ac"
+  },
+  "EC2NodeClass": {
+    "url": "https://raw.githubusercontent.com/aws/karpenter-provider-aws/v1.15.5/pkg/apis/crds/karpenter.k8s.aws_ec2nodeclasses.yaml",
+    "sha256": "6c7e7c1785149a3c512d625d2f99375e2731a2c8d80f88fe708464257a62e935"
+  },
+  "ScaledObject": {
+    "url": "https://raw.githubusercontent.com/kedacore/keda/v2.21.0/config/crd/bases/keda.sh_scaledobjects.yaml",
+    "sha256": "af35555862a83933b074af14ad439c4b4ceabaf4daa3e9338e9b23e36d308d80"
+  },
+  "TriggerAuthentication": {
+    "url": "https://raw.githubusercontent.com/kedacore/keda/v2.21.0/config/crd/bases/keda.sh_triggerauthentications.yaml",
+    "sha256": "ed59ab37b2fa9a18119484a3dbd849b0b18ed25e1aea91d9f1305d4da2215bd8"
+  },
+  "Rollout": {
+    "url": "https://raw.githubusercontent.com/argoproj/argo-rollouts/v1.8.3/manifests/crds/rollout-crd.yaml",
+    "sha256": "1f1c5d67088ccf355d1e0681d58bbcaf46a9dd1bf7215769dcd3e6a62053d8aa"
+  },
+  "Application": {
+    "url": "https://raw.githubusercontent.com/argoproj/argo-cd/v3.3.1/manifests/crds/application-crd.yaml",
+    "sha256": "ea5e7cf5facd3ed70fe25acb048a495e5f2f893bfc961a02de5cb741b9d630f6"
+  }
+}

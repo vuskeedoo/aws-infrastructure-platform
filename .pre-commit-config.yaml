@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: fast-checks
+        name: Terraform, Python, YAML and workflow checks
+        entry: python tools/check.py fast
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: staged-secrets
+        name: Scan staged content for secrets
+        entry: python tools/staged.py
+        language: system
+        pass_filenames: false
+        always_run: true

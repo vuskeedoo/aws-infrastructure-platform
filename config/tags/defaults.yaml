@@ -1,0 +1,20 @@
+default_tags:
+  Company: company
+  ManagedBy: terraform
+required_tags:
+- Environment
+- Application
+- Team
+- CostCenter
+- Owner
+- Project
+- Criticality
+- DataClassification
+cost_allocation_tags:
+- Environment
+- Application
+- Team
+- CostCenter
+- Project
+optional_tags:
+- ExpirationDate

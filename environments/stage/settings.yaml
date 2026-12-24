@@ -1,0 +1,112 @@
+name: company-platform-stage
+region: us-west-2
+zones:
+- us-west-2a
+- us-west-2b
+environment: stage
+cidr: 10.21.0.0/16
+nat: single
+account: '111111191119'
+log_retention: 14
+tags:
+  Application: orders
+  Team: platform
+  Environment: stage
+  Owner: platform-eng
+  Project: commerce
+  CostCenter: CC-1001
+  Criticality: medium
+  DataClassification: internal
+database:
+  type: rds
+  version: '16.8'
+  family: postgres16
+  count: 1
+  topology: standby
+  serverless: null
+managed_node_groups:
+  system:
+    min_size: 2
+    desired_size: 2
+    max_size: 4
+    instance_types:
+    - m6i.large
+    - m6a.large
+    capacity_type: ON_DEMAND
+    labels:
+      workload: system
+scaling:
+  timezone: America/Los_Angeles
+  scheduled: true
+  start: 0 7 * * 1-5
+  end: 0 19 * * 1-5
+  api:
+    minimum: 1
+    daytime: 2
+    maximum: 20
+    cpu: 65
+    memory: 75
+  worker:
+    minimum: 0
+    maximum: 40
+    messages_per_replica: 5
+  pools:
+    critical:
+      spot: false
+      fallback: true
+      categories:
+      - c
+      - m
+      - r
+      architectures:
+      - amd64
+      max_cpu: 48
+      max_memory: 192Gi
+      consolidate_after: 5m
+      disruption: 10%
+      weight: 10
+    general:
+      spot: true
+      fallback: true
+      categories:
+      - c
+      - m
+      - r
+      architectures:
+      - amd64
+      max_cpu: 48
+      max_memory: 192Gi
+      consolidate_after: 5m
+      disruption: 10%
+      weight: 20
+    batch:
+      spot: true
+      fallback: false
+      categories:
+      - c
+      - m
+      - r
+      architectures:
+      - amd64
+      max_cpu: 48
+      max_memory: 192Gi
+      consolidate_after: 5m
+      disruption: 10%
+      weight: 10
+    memory:
+      spot: true
+      fallback: true
+      categories:
+      - r
+      architectures:
+      - amd64
+      max_cpu: 48
+      max_memory: 192Gi
+      consolidate_after: 5m
+      disruption: 10%
+      weight: 10
+karpenter:
+  chart: 1.15.5
+  ami: al2023@v20261216
+  encrypted: true
+extended_monitoring: false

@@ -1,0 +1,2 @@
+boto3==1.45.8
+kubernetes==34.1.0

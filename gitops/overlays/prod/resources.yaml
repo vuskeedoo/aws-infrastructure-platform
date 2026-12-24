@@ -1,0 +1,448 @@
+apiVersion: karpenter.k8s.aws/v1
+kind: EC2NodeClass
+metadata:
+  name: private
+spec:
+  role: KarpenterNodeRole-company-platform-prod
+  amiSelectorTerms:
+  - alias: al2023@v20261216
+  subnetSelectorTerms:
+  - tags:
+      karpenter.sh/discovery: company-platform-prod
+  securityGroupSelectorTerms:
+  - tags:
+      aws:eks:cluster-name: company-platform-prod
+  metadataOptions:
+    httpTokens: required
+    httpPutResponseHopLimit: 1
+  tags:
+    Company: company
+    ManagedBy: terraform
+    Application: orders
+    Team: platform
+    Environment: prod
+    Owner: platform-eng
+    Project: commerce
+    CostCenter: CC-1001
+    Criticality: high
+    DataClassification: internal
+  blockDeviceMappings:
+  - deviceName: /dev/xvda
+    ebs:
+      volumeSize: 50Gi
+      volumeType: gp3
+      encrypted: true
+      deleteOnTermination: true
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: critical
+spec:
+  weight: 10
+  limits:
+    cpu: '128'
+    memory: 512Gi
+  template:
+    metadata:
+      labels:
+        workload: critical
+    spec:
+      requirements:
+      - key: kubernetes.io/arch
+        operator: In
+        values:
+        - amd64
+      - key: kubernetes.io/os
+        operator: In
+        values:
+        - linux
+      - key: karpenter.sh/capacity-type
+        operator: In
+        values:
+        - on-demand
+      - key: karpenter.k8s.aws/instance-category
+        operator: In
+        values:
+        - c
+        - m
+        - r
+      - key: karpenter.k8s.aws/instance-generation
+        operator: Gt
+        values:
+        - '5'
+      expireAfter: 720h
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: private
+  disruption:
+    consolidationPolicy: WhenEmpty
+    consolidateAfter: 5m
+    budgets:
+    - nodes: 10%
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: general
+spec:
+  weight: 20
+  limits:
+    cpu: '128'
+    memory: 512Gi
+  template:
+    metadata:
+      labels:
+        workload: general
+    spec:
+      requirements:
+      - key: kubernetes.io/arch
+        operator: In
+        values:
+        - amd64
+      - key: kubernetes.io/os
+        operator: In
+        values:
+        - linux
+      - key: karpenter.sh/capacity-type
+        operator: In
+        values:
+        - spot
+        - on-demand
+      - key: karpenter.k8s.aws/instance-category
+        operator: In
+        values:
+        - c
+        - m
+        - r
+      - key: karpenter.k8s.aws/instance-generation
+        operator: Gt
+        values:
+        - '5'
+      expireAfter: 720h
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: private
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 5m
+    budgets:
+    - nodes: 10%
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: batch
+spec:
+  weight: 10
+  limits:
+    cpu: '128'
+    memory: 512Gi
+  template:
+    metadata:
+      labels:
+        workload: batch
+    spec:
+      requirements:
+      - key: kubernetes.io/arch
+        operator: In
+        values:
+        - amd64
+      - key: kubernetes.io/os
+        operator: In
+        values:
+        - linux
+      - key: karpenter.sh/capacity-type
+        operator: In
+        values:
+        - spot
+      - key: karpenter.k8s.aws/instance-category
+        operator: In
+        values:
+        - c
+        - m
+        - r
+      - key: karpenter.k8s.aws/instance-generation
+        operator: Gt
+        values:
+        - '5'
+      expireAfter: 720h
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: private
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 5m
+    budgets:
+    - nodes: 10%
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: memory
+spec:
+  weight: 10
+  limits:
+    cpu: '128'
+    memory: 512Gi
+  template:
+    metadata:
+      labels:
+        workload: memory
+    spec:
+      requirements:
+      - key: kubernetes.io/arch
+        operator: In
+        values:
+        - amd64
+      - key: kubernetes.io/os
+        operator: In
+        values:
+        - linux
+      - key: karpenter.sh/capacity-type
+        operator: In
+        values:
+        - spot
+        - on-demand
+      - key: karpenter.k8s.aws/instance-category
+        operator: In
+        values:
+        - r
+      - key: karpenter.k8s.aws/instance-generation
+        operator: Gt
+        values:
+        - '5'
+      expireAfter: 720h
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: private
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 5m
+    budgets:
+    - nodes: 10%
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: events
+  namespace: platform
+spec:
+  selector:
+    matchLabels: &id001
+      app: events
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: events
+      terminationGracePeriodSeconds: 60
+      nodeSelector:
+        workload: system
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: events
+        image: platform-demo:local
+        command:
+        - python
+        - events.py
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 384Mi
+  replicas: 1
+  strategy:
+    type: Recreate
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: api
+  namespace: platform
+spec:
+  selector:
+    matchLabels: &id001
+      app: api
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: api
+      terminationGracePeriodSeconds: 60
+      nodeSelector:
+        workload: critical
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: api
+        image: platform-demo:local
+        command:
+        - python
+        - api.py
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 384Mi
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          periodSeconds: 10
+        ports:
+        - containerPort: 8080
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels: *id001
+  strategy:
+    canary:
+      maxUnavailable: 0
+      maxSurge: 25%
+      steps:
+      - setWeight: 20
+      - pause:
+          duration: 2m
+      - setWeight: 50
+      - pause:
+          duration: 3m
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: platform
+spec:
+  selector:
+    matchLabels: &id001
+      app: worker
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: worker
+      terminationGracePeriodSeconds: 60
+      nodeSelector:
+        workload: general
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: worker
+        image: platform-demo:local
+        command:
+        - python
+        - worker.py
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 384Mi
+        env:
+        - name: QUEUE_URL
+          value: https://sqs.us-west-2.amazonaws.com/111111211121/company-platform-prod-work
+        - name: AWS_REGION
+          value: us-west-2
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+  namespace: platform
+spec:
+  scaleTargetRef:
+    apiVersion: argoproj.io/v1alpha1
+    kind: Rollout
+    name: api
+  minReplicas: 2
+  maxReplicas: 20
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 65
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 75
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: queue
+  namespace: platform
+spec:
+  podIdentity:
+    provider: aws
+    identityOwner: keda
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker
+  namespace: platform
+spec:
+  scaleTargetRef:
+    name: worker
+  minReplicaCount: 0
+  maxReplicaCount: 40
+  cooldownPeriod: 300
+  triggers:
+  - type: aws-sqs-queue
+    authenticationRef:
+      name: queue
+    metadata:
+      queueURL: https://sqs.us-west-2.amazonaws.com/111111211121/company-platform-prod-work
+      awsRegion: us-west-2
+      queueLength: '5'
+      scaleOnInFlight: 'true'
+      activationQueueLength: '0'

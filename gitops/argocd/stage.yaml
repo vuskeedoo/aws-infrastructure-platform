@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: orders-stage
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/vuskeedoo/aws-infrastructure-platform.git
+    targetRevision: deploy/stage
+    path: gitops/overlays/stage
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: platform
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+    - ServerSideApply=true

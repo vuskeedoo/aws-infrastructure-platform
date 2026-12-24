@@ -1,0 +1,8 @@
+account,annual,decision,effort,eligible,kind,managed,min_free_memory_pct,net_monthly,observed_days,peak_connections_pct,peak_cpu_pct,proposed_monthly,replica_lag_ms,resource,risk,rollback,savings,service,team
+company-platform-dev,5040,Confirm owner and snapshot detached volumes,S,True,detached,False,,420,30,,,0,,old-volumes,Low,Restore volume from snapshot,420,EBS,
+company-platform-stage,3360,Verify DNS and requests before retiring the load balancer,S,True,idle,False,,280,30,,,0,,old-lb,Low,Restore target group and DNS,280,ELB,
+company-platform-prod,38400,Diversify Spot and consolidate stateless nodes,M,True,eks,True,,7400,30,,18,4200,,api-nodes,Medium,Revert NodePool on latency regression,3200,EC2,platform
+company-platform-prod,21600,Replay peak load before resizing the reader,M,True,database,True,86,4000,30,14,14,2200,5,aurora-reader,Medium,Restore class if replica lag rises,1800,RDS,platform
+company-platform-dev,18000,Contract idle capacity outside office hours,S,True,schedule,True,,2300,30,,11,800,,dev-workers,Medium,Disable schedules if workers miss deadlines,1500,EC2,platform
+company-infra-shared-services,0,Retain shared egress pending attribution,L,True,shared,True,,1500,30,,,1500,,egress,Low,Keep current routes,0,Network,shared
+company-analytics-prod,0,Retain high-use writer,L,False,database,True,25,3200,30,75,75,3200,5,analytics-primary,High,No change,0,RDS,analytics

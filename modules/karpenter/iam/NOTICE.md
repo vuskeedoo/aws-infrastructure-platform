@@ -1,0 +1,1 @@
+Controller policy templates adapted from [AWS Karpenter v1.15.5](https://github.com/aws/karpenter-provider-aws/blob/v1.15.5/website/content/en/preview/getting-started/getting-started-with-karpenter/cloudformation.yaml), Apache 2.0. CloudFormation substitutions became Terraform variables. Review the policy diff before changing the controller release.

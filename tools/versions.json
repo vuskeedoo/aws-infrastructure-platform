@@ -1,0 +1,90 @@
+{
+  "tflint": {
+    "version": "0.66.0",
+    "linux": [
+      "https://github.com/terraform-linters/tflint/releases/download/v{version}/tflint_linux_amd64.zip",
+      "22be11cadc25cd02401e94c0ccc91aa63467debb8485c2a755d98f4c0a9d1e2e"
+    ],
+    "windows": [
+      "https://github.com/terraform-linters/tflint/releases/download/v{version}/tflint_windows_amd64.zip",
+      "e3acd1d89c735ce6e09108c9277f26076ebeb385c1f77a73c1cbf1826ed626a7"
+    ]
+  },
+  "terraform-docs": {
+    "version": "0.25.1",
+    "linux": [
+      "https://github.com/terraform-docs/terraform-docs/releases/download/v{version}/terraform-docs-v{version}-linux-amd64.tar.gz",
+      "246f1a3211c9dbbed4c4af82b856dbd40acda78816ac8cdb5203c2869b659c76"
+    ],
+    "windows": [
+      "https://github.com/terraform-docs/terraform-docs/releases/download/v{version}/terraform-docs-v{version}-windows-amd64.zip",
+      "b9d1ceaf9136fcf4ddce55a5590cc4fca19ac349542c51c28b8dfa642ed85fa8"
+    ]
+  },
+  "gitleaks": {
+    "version": "8.30.1",
+    "linux": [
+      "https://github.com/gitleaks/gitleaks/releases/download/v{version}/gitleaks_{version}_linux_x64.tar.gz",
+      "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    ],
+    "windows": [
+      "https://github.com/gitleaks/gitleaks/releases/download/v{version}/gitleaks_{version}_windows_x64.zip",
+      "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+    ]
+  },
+  "actionlint": {
+    "version": "1.7.12",
+    "linux": [
+      "https://github.com/rhysd/actionlint/releases/download/v{version}/actionlint_{version}_linux_amd64.tar.gz",
+      "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+    ],
+    "windows": [
+      "https://github.com/rhysd/actionlint/releases/download/v{version}/actionlint_{version}_windows_amd64.zip",
+      "6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9"
+    ]
+  },
+  "trivy": {
+    "version": "0.77.0",
+    "linux": [
+      "https://github.com/aquasecurity/trivy/releases/download/v{version}/trivy_{version}_Linux-64bit.tar.gz",
+      "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
+    ],
+    "windows": [
+      "https://github.com/aquasecurity/trivy/releases/download/v{version}/trivy_{version}_windows-64bit.zip",
+      "a9edb7f1fa8cc1617368dc9012a949448f37e0649f3995028bf15d0915115ceb"
+    ]
+  },
+  "kustomize": {
+    "version": "5.8.3",
+    "linux": [
+      "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/v{version}/kustomize_v{version}_linux_amd64.tar.gz",
+      "cb9e31198d3f63b44848bd0afc4c8efc56e6cfef9c93a4a39a211940e6decd61"
+    ],
+    "windows": [
+      "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/v{version}/kustomize_v{version}_windows_amd64.zip",
+      "763c4040ff01435bfce39661072452ebdf1cf2808bb91f5708ab4420834fbd42"
+    ]
+  },
+  "kubeconform": {
+    "version": "0.8.0",
+    "linux": [
+      "https://github.com/yannh/kubeconform/releases/download/v{version}/kubeconform-linux-amd64.tar.gz",
+      "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883"
+    ],
+    "windows": [
+      "https://github.com/yannh/kubeconform/releases/download/v{version}/kubeconform-windows-amd64.zip",
+      "e3f56102bcf4f50b034a567e2482a1c5330799983ddd655952310211aef73d93"
+    ]
+  },
+  "terraform": {
+    "version": "1.14.7",
+    "linux": [
+      "https://releases.hashicorp.com/terraform/{version}/terraform_{version}_linux_amd64.zip",
+      "e8bbcefea8015156e04e2a325cde37a0b2fb761728bda548e2fe3b8ad7c18c96"
+    ],
+    "windows": [
+      "https://releases.hashicorp.com/terraform/{version}/terraform_{version}_windows_amd64.zip",
+      "e81958c47acde7bb64e0126c5c45c3919da1ecd51042d84e79030835cbbfdd0c"
+    ]
+  }
+}
