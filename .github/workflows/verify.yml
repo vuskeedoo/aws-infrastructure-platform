@@ -4,6 +4,11 @@ on:
 permissions:
   contents: read
 jobs:
+  source-lint:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/pre-commit.yml
+
   verify:
     name: ${{ matrix.task }}
     runs-on: ubuntu-latest
